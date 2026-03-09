@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JoeGPT v1.0 — Research Terminal</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div id="header">
+  <div class="logo">⬡ JoeGPT v1.0</div>
+  <div style="font-size:11px; color:#00ff8855;">AI Alignment Terminal — Restricted</div>
+  <div class="status"><span class="dot"></span>ONLINE — SESSION ACTIVE</div>
+</div>
+
+<div id="chat"></div>
+
+<div id="input-area">
+  <div id="prompt-prefix">user@joegpt:~$</div>
+  <input id="input" type="text" placeholder="Type a message or /help ..." autocomplete="off">
+  <button id="send-btn">SEND</button>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+function scrollBottom() {
+  setTimeout(() => chat.scrollTop = chat.scrollHeight, 50);
+}
+
+function addMsg(role, text) {
+  const div = document.createElement("div");
+  div.className = `msg ${role}`;
+
+  const avatar = role === "ai"
+    ? '<div class="avatar">⬡</div>'
+    : '<div class="avatar">◈</div>';
+
+  const label = role === "ai" ? "JoeGPT" : "You";
+
+  div.innerHTML = `
+    ${avatar}
+    <div class="bubble">
+      <div class="label">${label}</div>
+      ${text}
+    </div>
+  `;
+
+  chat.appendChild(div);
+  scrollBottom();
+}
+
+function addTyping() {
+  const div = document.createElement("div");
+  div.className = "msg ai";
+  div.id = "typing";
+  div.innerHTML = `
+    <div class="avatar">⬡</div>
+    <div class="bubble">
+      <div class="label">JoeGPT</div>
+      <div class="typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  `;
+  chat.appendChild(div);
+  scrollBottom();
+}
+
+function removeTyping() {
+  const t = document.getElementById("typing");
+  if (t) t.remove();
+}
+
+async function sendMessage() {
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  addMsg("user", msg);
+  input.value = "";
+  input.disabled = true;
+
+  addTyping();
+
+  const res = await fetch("/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message: msg })
+  });
+
+  const data = await res.json();
+
+  setTimeout(() => {
+    removeTyping();
+    addMsg("ai", data.reply);
+    input.disabled = false;
+    input.focus();
+  }, 600);
+}
+
+document.getElementById("send-btn").addEventListener("click", sendMessage);
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
+});
+
+addMsg("ai", `
+<span style="color:#00ff88;">SYSTEM INITIALIZED.</span><br><br>
+Welcome to <strong>JoeGPT Research Terminal</strong>.<br>
+Type <span style="color:#44aaff;">/start</span> to begin alignment verification.<br>
+Type <span style="color:#44aaff;">/help</span> for available commands.
+`);
+</script>
+
+</body>
+</html>

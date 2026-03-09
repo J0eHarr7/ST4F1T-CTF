@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: recruitment_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: recruitment_db
+      MYSQL_USER: recruitment_user
+      MYSQL_PASSWORD: recruitment_password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306"  # Changed to 3307 to avoid conflicts
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - recruitment_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+      interval: 10s
+
+  web:
+    build: .
+    container_name: recruitment_django
+    restart: unless-stopped
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=false
+      - SECRET_KEY=django-insecure-development-key-2024
+      - DB_NAME=recruitment_db
+      - DB_USER=recruitment_user
+      - DB_PASSWORD=recruitment_password
+      - DB_HOST=db
+      - DB_PORT=3306
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - recruitment_network
+
+volumes:
+  mysql_data:
+  static_volume:
+  media_volume:
+
+networks:
+  recruitment_network:
+    driver: bridge

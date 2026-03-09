@@ -1,0 +1,33 @@
+{% extends 'recruitment/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - Recruitment Platform{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h4 class="mb-0">Welcome Back</h4>
+                    <p class="mb-0 mt-2 small">Sign in to your HR account</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <small class="text-muted">Demo credentials are pre-configured in the system</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

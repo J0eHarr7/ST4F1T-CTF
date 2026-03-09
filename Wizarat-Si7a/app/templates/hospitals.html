@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hôpitaux — Wizarat Si7a</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-date" id="current-date">Ministère de la Santé et de la Protection Sociale</span>
+    <div class="topbar-links">
+      <a href="#">العربية</a><a href="#">Français</a><a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#006233" stroke="#C9A84C" stroke-width="3"/>
+          <circle cx="50" cy="50" r="12" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+        <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/news">Actualités</a>
+      <a href="/hospitals" class="active">Hôpitaux</a>
+      <a href="/campaigns">Campagnes</a>
+      <a href="/appointments">Rendez-vous</a>
+      <a href="/upload-report" class="upload-btn">📄 Rapport Médical</a>
+    </nav>
+  </div>
+</header>
+
+<div class="stripe"></div>
+
+<div class="hero" style="padding: 40px 24px 48px;">
+  <div class="hero-badge">🏥 Annuaire National</div>
+  <h1>Hôpitaux & <span>Établissements de Santé</span></h1>
+  <p>Trouvez l'établissement de santé public le plus proche de chez vous.</p>
+</div>
+
+<main>
+  <div class="section-title animate-delay-1">
+    <span class="label">Annuaire National</span>
+    <h2>Établissements Hospitaliers Publics</h2>
+    <p>Liste des principaux hôpitaux publics du Royaume du Maroc.</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="animate-delay-2" style="overflow-x:auto; margin-bottom: 40px;">
+    <table class="hospital-table">
+      <thead>
+        <tr>
+          <th>Établissement</th>
+          <th>Ville</th>
+          <th>Région</th>
+          <th>Spécialité principale</th>
+          <th>Téléphone</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CHU Ibn Sina</strong></td>
+          <td>Rabat</td>
+          <td>Rabat-Salé-Kénitra</td>
+          <td>Médecine Générale & Chirurgie</td>
+          <td>+212 537 67 28 71</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>CHU Ibn Rochd</strong></td>
+          <td>Casablanca</td>
+          <td>Casablanca-Settat</td>
+          <td>Cardiologie & Oncologie</td>
+          <td>+212 522 22 41 41</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>CHU Hassan II</strong></td>
+          <td>Fès</td>
+          <td>Fès-Meknès</td>
+          <td>Neurologie & Pédiatrie</td>
+          <td>+212 535 61 89 89</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>CHU Mohammed VI</strong></td>
+          <td>Marrakech</td>
+          <td>Marrakech-Safi</td>
+          <td>Médecine Générale & Urgences</td>
+          <td>+212 524 31 17 17</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hôpital Régional Hassan II</strong></td>
+          <td>Agadir</td>
+          <td>Souss-Massa</td>
+          <td>Chirurgie & Traumatologie</td>
+          <td>+212 528 82 27 17</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hôpital Al Ghassani</strong></td>
+          <td>Fès</td>
+          <td>Fès-Meknès</td>
+          <td>Maladies Infectieuses</td>
+          <td>+212 535 64 27 00</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hôpital Moulay Abdellah</strong></td>
+          <td>Salé</td>
+          <td>Rabat-Salé-Kénitra</td>
+          <td>Maternité & Pédiatrie</td>
+          <td>+212 537 78 22 22</td>
+          <td><span class="status-badge status-urgent">● Urgences</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hôpital Provincial Sidi Mohammed</strong></td>
+          <td>Béni Mellal</td>
+          <td>Béni Mellal-Khénifra</td>
+          <td>Médecine Interne</td>
+          <td>+212 523 48 22 50</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hôpital Mohammed V</strong></td>
+          <td>Meknès</td>
+          <td>Fès-Meknès</td>
+          <td>Dermatologie & Psychiatrie</td>
+          <td>+212 535 51 44 66</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+        <tr>
+          <td><strong>CHU Souss Massa</strong></td>
+          <td>Agadir</td>
+          <td>Souss-Massa</td>
+          <td>Oncologie & Hématologie</td>
+          <td>+212 528 21 12 34</td>
+          <td><span class="status-badge status-open">● Ouvert</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center; margin-top: 12px;">
+    <a href="/appointments" class="btn btn-gold" style="display:inline-flex;">🗓️ Prendre un Rendez-vous</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">
+          <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+          <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+        </div>
+        <p>Portail officiel du Gouvernement du Royaume du Maroc.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="/appointments">Rendez-vous</a></li><li><a href="/hospitals">Hôpitaux</a></li><li><a href="/campaigns">Campagnes</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+21237671717">+212 537 67 17 17</a></li><li><a href="#">SAMU: 15</a></li></ul></div>
+      <div class="footer-col"><h4>Urgences</h4><ul><li><a href="tel:15">SAMU: 15</a></li><li><a href="tel:19">Police: 19</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ministère de la Santé — Royaume du Maroc</span>
+      <div class="flag-stripe"></div>
+      <span>Tous droits réservés</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

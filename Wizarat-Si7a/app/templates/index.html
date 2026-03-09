@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wizarat Si7a - Ministère de la Santé du Maroc</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-date" id="current-date">Ministère de la Santé et de la Protection Sociale</span>
+    <div class="topbar-links">
+      <a href="#">العربية</a>
+      <a href="#">Français</a>
+      <a href="#">Accessibilité</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#006233" stroke="#C9A84C" stroke-width="3"/>
+          <circle cx="50" cy="50" r="12" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+        <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+      </div>
+    </a>
+    <nav>
+      <a href="/" class="active">Accueil</a>
+      <a href="/news">Actualités</a>
+      <a href="/hospitals">Hôpitaux</a>
+      <a href="/campaigns">Campagnes</a>
+      <a href="/appointments">Rendez-vous</a>
+      <a href="/upload-report" class="upload-btn">📄 Rapport Médical</a>
+    </nav>
+  </div>
+</header>
+
+<div class="stripe"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇲🇦 Royaume du Maroc — Service Public</div>
+  <h1>Portail Officiel de la <span>Santé Publique</span></h1>
+  <p>Accédez aux services de santé, informations médicales et ressources du Ministère de la Santé et de la Protection Sociale du Maroc.</p>
+  <div class="hero-cta">
+    <a href="/appointments" class="btn btn-gold">🗓️ Prendre Rendez-vous</a>
+    <a href="/hospitals" class="btn btn-outline">🏥 Trouver un Hôpital</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- STATS -->
+  <div class="stats-bar animate">
+    <div class="stat-item">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Hôpitaux Publics</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2 500+</div>
+      <div class="stat-label">Centres de Santé</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">35M+</div>
+      <div class="stat-label">Citoyens Couverts</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Régions Sanitaires</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Services d'Urgence</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section-title animate-delay-1">
+    <span class="label">Services en Ligne</span>
+    <h2>Nos Services Numériques</h2>
+    <p>Accédez à l'ensemble des services de santé publique depuis votre domicile.</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="cards-grid animate-delay-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🗓️</div>
+        <div class="card-header-text">
+          <h3>Prise de Rendez-vous</h3>
+          <span>Consultation en ligne</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Réservez votre consultation dans un établissement de santé public près de chez vous facilement et rapidement.</p>
+        <a href="/appointments" class="card-link">Prendre rendez-vous →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📄</div>
+        <div class="card-header-text">
+          <h3>Rapport Médical</h3>
+          <span>Analyse de documents</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Téléchargez vos rapports médicaux PDF pour extraction et analyse automatique de contenu.</p>
+        <a href="/upload-report" class="card-link">Soumettre un rapport →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🏥</div>
+        <div class="card-header-text">
+          <h3>Hôpitaux & Cliniques</h3>
+          <span>Annuaire national</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Consultez la liste complète des établissements hospitaliers publics avec leurs coordonnées et spécialités.</p>
+        <a href="/hospitals" class="card-link">Voir les hôpitaux →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📢</div>
+        <div class="card-header-text">
+          <h3>Campagnes Santé</h3>
+          <span>Sensibilisation nationale</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Découvrez les campagnes de prévention et de sensibilisation à la santé organisées sur tout le territoire.</p>
+        <a href="/campaigns" class="card-link">Voir les campagnes →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📰</div>
+        <div class="card-header-text">
+          <h3>Actualités</h3>
+          <span>Communiqués officiels</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Restez informé des dernières nouvelles, circulaires et publications officielles du Ministère.</p>
+        <a href="/news" class="card-link">Lire les actualités →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🚨</div>
+        <div class="card-header-text">
+          <h3>Urgences</h3>
+          <span>Numéros d'urgence</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>SAMU: <strong>15</strong> — Police Secours: <strong>19</strong> — Gendarmerie: <strong>177</strong> — Pompiers: <strong>15</strong></p>
+        <a href="tel:15" class="card-link">Appeler le SAMU →</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">
+          <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+          <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+        </div>
+        <p>Portail officiel du Gouvernement du Royaume du Maroc. Tous les services de santé publique accessibles en ligne.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/appointments">Rendez-vous</a></li>
+          <li><a href="/upload-report">Rapport Médical</a></li>
+          <li><a href="/hospitals">Hôpitaux</a></li>
+          <li><a href="/campaigns">Campagnes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="/news">Actualités</a></li>
+          <li><a href="#">Publications</a></li>
+          <li><a href="#">Statistiques</a></li>
+          <li><a href="#">Législation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Rabat — Siège Central</a></li>
+          <li><a href="tel:+21237671717">+212 537 67 17 17</a></li>
+          <li><a href="#">contact@sante.gov.ma</a></li>
+          <li><a href="#">SAMU: 15</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ministère de la Santé et de la Protection Sociale — Royaume du Maroc</span>
+      <div class="flag-stripe"></div>
+      <span>Tous droits réservés</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

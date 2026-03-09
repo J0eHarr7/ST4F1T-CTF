@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SHA256 Hash Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>SHA256 Hash Generator</h1>
+
+    <form method="POST">
+        <label>Input Data</label>
+        <textarea name="data" required></textarea>
+        <button type="submit">Generate Hash</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>SHA256 Digest</h3>
+        <code>{{ result }}</code>
+    </div>
+    {% endif %}
+
+    <a class="back" href="/">← Back to Dashboard</a>
+</div>
+</body>
+</html>

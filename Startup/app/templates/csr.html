@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSR Signing Service</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h1>CSR Signing Service</h1>
+
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="csrfile" required>
+<button type="submit">Sign CSR</button>
+</form>
+
+{% if signed_cert %}
+<div class="result-box">
+<pre>{{ signed_cert }}</pre>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="error-box">
+    {{ error }}
+</div>
+{% endif %}
+
+<a class="back" href="/">← Back</a>
+</div>
+</body>
+</html>

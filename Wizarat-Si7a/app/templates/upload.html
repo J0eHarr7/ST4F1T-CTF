@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapport Médical — Wizarat Si7a</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-date" id="current-date">Ministère de la Santé et de la Protection Sociale</span>
+    <div class="topbar-links">
+      <a href="#">العربية</a><a href="#">Français</a><a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#006233" stroke="#C9A84C" stroke-width="3"/>
+          <circle cx="50" cy="50" r="12" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+        <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/news">Actualités</a>
+      <a href="/hospitals">Hôpitaux</a>
+      <a href="/campaigns">Campagnes</a>
+      <a href="/appointments">Rendez-vous</a>
+      <a href="/upload-report" class="upload-btn active">📄 Rapport Médical</a>
+    </nav>
+  </div>
+</header>
+
+<div class="stripe"></div>
+
+<div class="hero" style="padding: 40px 24px 48px;">
+  <div class="hero-badge">📄 Analyse Automatique</div>
+  <h1>Téléchargement de <span>Rapport Médical</span></h1>
+  <p>Soumettez votre rapport médical PDF pour extraction et analyse automatique du contenu.</p>
+</div>
+
+<main>
+  <div class="upload-wrapper">
+
+    <div class="upload-card animate">
+      <h2>Soumettre un Rapport</h2>
+      <p class="subtitle">Formats acceptés : PDF uniquement — Taille maximale : 10 MB</p>
+
+      {% if error %}
+      <div class="alert alert-error">⚠️ {{ error }}</div>
+      {% endif %}
+
+      {% if extracted_text %}
+      <div class="alert alert-success">✅ Rapport analysé avec succès.</div>
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data">
+
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-icon">📄</div>
+          <p>Glissez-déposez votre fichier PDF ici<br>ou <strong>cliquez pour parcourir</strong></p>
+          <p style="margin-top:8px; font-size:0.78rem; color: var(--gray-dark);">PDF uniquement — max. 10 MB</p>
+          <input type="file" name="report" id="file-input" class="file-input" accept=".pdf" required>
+        </div>
+
+        <div class="selected-file" id="selected-file">
+          <span>📄</span>
+          <span id="selected-file-name">Aucun fichier sélectionné</span>
+        </div>
+
+        <button type="submit" class="btn-submit">🔍 Analyser le Rapport</button>
+      </form>
+
+      {% if extracted_text %}
+      <div class="extracted-result">
+        <h4>📋 Contenu Extrait</h4>
+        <pre>{{ extracted_text }}</pre>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <div style="margin-top: 24px; background: var(--white); border-radius: 12px; padding: 20px 24px; border: 1px solid var(--gray); box-shadow: var(--shadow);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="font-size:1.4rem;">🔒</span>
+        <strong style="color:var(--green-dark); font-size:0.9rem;">Confidentialité & Sécurité</strong>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.7;">
+        Vos données médicales sont traitées de manière confidentielle conformément à la loi marocaine sur la protection des données personnelles (Loi 09-08). Les documents soumis sont analysés automatiquement et ne sont pas conservés sur nos serveurs.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">
+          <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+          <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+        </div>
+        <p>Portail officiel du Gouvernement du Royaume du Maroc.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="/appointments">Rendez-vous</a></li><li><a href="/hospitals">Hôpitaux</a></li><li><a href="/campaigns">Campagnes</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+21237671717">+212 537 67 17 17</a></li><li><a href="#">SAMU: 15</a></li></ul></div>
+      <div class="footer-col"><h4>Urgences</h4><ul><li><a href="tel:15">SAMU: 15</a></li><li><a href="tel:19">Police: 19</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ministère de la Santé — Royaume du Maroc</span>
+      <div class="flag-stripe"></div>
+      <span>Tous droits réservés</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

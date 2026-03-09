@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Base64 Encoder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Base64 Encoding Tool</h1>
+
+    <form method="POST">
+        <label>Input Data</label>
+        <textarea name="data" required></textarea>
+        <button type="submit">Encode</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>Encoded Output</h3>
+        <code>{{ result }}</code>
+    </div>
+    {% endif %}
+
+    <a class="back" href="/">← Back to Dashboard</a>
+</div>
+</body>
+</html>

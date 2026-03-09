@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate Generation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Certificate Generation</h1>
+
+    <form method="POST">
+        <label>Common Name (CN)</label>
+        <input type="text" name="common_name" required>
+        <button type="submit">Generate Certificate</button>
+    </form>
+
+    {% if cert %}
+    <div class="result-box">
+        <h3>Generated Certificate</h3>
+        <pre>{{ cert }}</pre>
+    </div>
+    {% endif %}
+
+    <a class="back" href="/">← Back to Dashboard</a>
+</div>
+</body>
+</html>

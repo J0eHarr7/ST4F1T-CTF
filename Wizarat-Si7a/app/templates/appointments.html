@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendez-vous — Wizarat Si7a</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-date" id="current-date">Ministère de la Santé et de la Protection Sociale</span>
+    <div class="topbar-links">
+      <a href="#">العربية</a><a href="#">Français</a><a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#006233" stroke="#C9A84C" stroke-width="3"/>
+          <circle cx="50" cy="50" r="12" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+        <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/news">Actualités</a>
+      <a href="/hospitals">Hôpitaux</a>
+      <a href="/campaigns">Campagnes</a>
+      <a href="/appointments" class="active">Rendez-vous</a>
+      <a href="/upload-report" class="upload-btn">📄 Rapport Médical</a>
+    </nav>
+  </div>
+</header>
+
+<div class="stripe"></div>
+
+<div class="hero" style="padding: 40px 24px 48px;">
+  <div class="hero-badge">🗓️ Service en Ligne</div>
+  <h1>Prise de <span>Rendez-vous Médical</span></h1>
+  <p>Réservez votre consultation dans un établissement de santé public en quelques étapes simples.</p>
+</div>
+
+<main>
+  <div class="section-title animate-delay-1">
+    <span class="label">Formulaire en Ligne</span>
+    <h2>Réserver une Consultation</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="appointment-wrapper animate-delay-2">
+
+    <div class="appointment-info">
+      <h3>Comment ça marche ?</h3>
+      <div class="info-step">
+        <div class="step-num">1</div>
+        <div class="step-text">Remplissez le formulaire avec vos informations personnelles et médicales.</div>
+      </div>
+      <div class="info-step">
+        <div class="step-num">2</div>
+        <div class="step-text">Choisissez l'établissement, la spécialité et la date souhaitée.</div>
+      </div>
+      <div class="info-step">
+        <div class="step-num">3</div>
+        <div class="step-text">Confirmez votre rendez-vous et recevez un numéro de confirmation par SMS.</div>
+      </div>
+      <div class="info-step">
+        <div class="step-num">4</div>
+        <div class="step-text">Présentez-vous à l'établissement 15 minutes avant votre heure de rendez-vous.</div>
+      </div>
+
+      <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15);">
+        <div style="font-size:0.78rem; color: rgba(255,255,255,0.55); margin-bottom: 8px; text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">Documents à apporter</div>
+        <div style="font-size:0.83rem; color:rgba(255,255,255,0.75); line-height:1.7;">
+          • Carte d'identité nationale<br>
+          • Carte AMO / RAMED<br>
+          • Ordonnances et résultats d'analyses antérieurs<br>
+          • Carnet de santé (pour les enfants)
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="appointment-form" method="POST" action="#">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom <span>*</span></label>
+            <input type="text" name="nom" placeholder="Votre nom de famille" required>
+          </div>
+          <div class="form-group">
+            <label>Prénom <span>*</span></label>
+            <input type="text" name="prenom" placeholder="Votre prénom" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>CIN / Identifiant <span>*</span></label>
+            <input type="text" name="cin" placeholder="Ex: AB123456" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone <span>*</span></label>
+            <input type="tel" name="tel" placeholder="06 XX XX XX XX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Date de naissance <span>*</span></label>
+          <input type="date" name="dob" required>
+        </div>
+
+        <div class="form-group">
+          <label>Établissement hospitalier <span>*</span></label>
+          <select name="hopital" required>
+            <option value="" disabled selected>-- Sélectionnez un établissement --</option>
+            <option>CHU Ibn Sina — Rabat</option>
+            <option>CHU Ibn Rochd — Casablanca</option>
+            <option>CHU Hassan II — Fès</option>
+            <option>CHU Mohammed VI — Marrakech</option>
+            <option>Hôpital Régional Hassan II — Agadir</option>
+            <option>Hôpital Al Ghassani — Fès</option>
+            <option>Hôpital Mohammed V — Meknès</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Spécialité médicale <span>*</span></label>
+            <select name="specialite" required>
+              <option value="" disabled selected>-- Spécialité --</option>
+              <option>Médecine Générale</option>
+              <option>Cardiologie</option>
+              <option>Pédiatrie</option>
+              <option>Gynécologie</option>
+              <option>Neurologie</option>
+              <option>Ophtalmologie</option>
+              <option>Dermatologie</option>
+              <option>Orthopédie</option>
+              <option>Psychiatrie</option>
+              <option>Oncologie</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date souhaitée <span>*</span></label>
+            <input type="date" name="date_rdv" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Motif de consultation</label>
+          <textarea name="motif" rows="3" placeholder="Décrivez brièvement votre motif de consultation..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">🗓️ Confirmer le Rendez-vous</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">
+          <span class="title-ar">وزارة الصحة والحماية الاجتماعية</span>
+          <span class="title-fr">Ministère de la Santé et de la Protection Sociale</span>
+        </div>
+        <p>Portail officiel du Gouvernement du Royaume du Maroc.</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="/appointments">Rendez-vous</a></li><li><a href="/hospitals">Hôpitaux</a></li><li><a href="/campaigns">Campagnes</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+21237671717">+212 537 67 17 17</a></li><li><a href="#">SAMU: 15</a></li></ul></div>
+      <div class="footer-col"><h4>Urgences</h4><ul><li><a href="tel:15">SAMU: 15</a></li><li><a href="tel:19">Police: 19</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ministère de la Santé — Royaume du Maroc</span>
+      <div class="flag-stripe"></div>
+      <span>Tous droits réservés</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

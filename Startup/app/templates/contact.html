@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Support Console</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Authorized Support Diagnostic Console</h1>
+    <p class="warning">
+        Only cryptographically signed diagnostic commands are accepted.
+    </p>
+
+    <form method="POST">
+        <label>Command</label>
+        <input type="text" name="command" required>
+
+        <label>Signature (HMAC-SHA256)</label>
+        <input type="text" name="signature" required>
+
+        <button class="danger-btn" type="submit">Execute</button>
+    </form>
+
+    {% if error %}
+    <div class="error-box">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if output %}
+    <div class="result-box">
+        <h3>Command Output</h3>
+        <pre>{{ output }}</pre>
+    </div>
+    {% endif %}
+
+    <a class="back" href="/">← Back to Dashboard</a>
+</div>
+</body>
+</html>

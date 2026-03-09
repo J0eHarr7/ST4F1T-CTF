@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Reviews</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Verified Customer Reviews</h1>
+    <p class="subtitle">All testimonials are cryptographically signed by our internal CA.</p>
+
+    {% for review in reviews %}
+    <div class="review-card">
+        <p class="message">"{{ review.message }}"</p>
+        <div class="signature">
+            <strong>Signature:</strong>
+            <code>{{ review.signature }}</code>
+        </div>
+    </div>
+    {% endfor %}
+
+    <a class="back" href="/">← Back to Dashboard</a>
+</div>
+</body>
+</html>

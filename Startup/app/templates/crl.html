@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate Chain</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h1>Certificate Revocation List</h1>
+
+<ul>
+{% for r in revoked %}
+<li>{{ r }}</li>
+{% endfor %}
+</ul>
+
+
+<a class="back" href="/">← Back</a>
+</div>
+</body>
+</html>
